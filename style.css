@@ -537,7 +537,7 @@ footer { justify-content: center; }
   margin: 0 0 12px;
 }
 
-.waktu img[src$="sertifikat.jpg"] { object-fit: contain; background: var(--kartu); }
+.waktu img[src$="sql.jpg"] { object-fit: contain; background: var(--kartu); }
 
 h3 { font-family: 'Manrope', sans-serif; font-weight: 800; }
 
