@@ -91,7 +91,7 @@ a {overflow-wrap: anywhere;}
 }
 
 .tab {
-    display: flat;
+    display: flex;
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 20px;
@@ -358,3 +358,227 @@ ul { margin: 8px 0 14px; }
 }
 
 #proyek .fitur li:hover { transform: translateX(6px); box-shadow: none; }
+
+:root {--latar:#090909; --kartu:#101010; --teks:#f2efeb; --jingga:#e32b3c; --toska:#a09c9a;}
+
+body {font-family: 'Manrope', sans-serif;}
+body::before {background: none;}
+header {background: #090909f2; border-bottom: 1px solid #292323;}
+
+h1, h2 {font-family: 'Anton', sans-serif; font-weight: 400; text-transform: uppercase;}
+#beranda h1{
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  background: none;
+  color: var(--teks);
+  animation: none;
+}
+
+article, .angka div, #kontak p a {border-radius: 0; border: 1px solid #292323;}
+#beranda a, #beranda a.wa, .link a, .tab button {border-radius: 0;}
+#beranda a, #beranda a.wa {background: var(--jingga); color: #fff;}
+#proyek .fitur li {background: none; border-radius: 0;}
+#proyek .tools li {background: none; border-color: #292323;}
+
+.bingkai-foto {background: radial-gradient(closest-side, rgba(227,43,60,.4), transparent);}
+
+#beranda {
+  position: relative;
+  isolation: isolate;
+  align-items: end;
+  padding-top: clamp(140px, 22vw, 260px);
+}
+
+#beranda::before {
+  content: "PORTOFOLIO";
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  text-align: center;
+  font-family: 'Anton', sans-serif;
+  font-size: min(20vw, 13.5rem);
+  line-height: 1;
+  color: #bd0c22;
+  -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent);
+  mask-image: linear-gradient(to bottom, black 30%, transparent);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px clamp(18px, 4vw, 68px);
+}
+
+.logo {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.5rem;
+  color: var(--teks);
+  text-decoration: none;
+}
+.logo span {color: var(--jingga);}
+
+nav a {font-size: .85rem; color: var(--toska); transition: color .25s;}
+nav a:hover {color: var(--teks);}
+
+@media (max-width: 600px) {
+  nav {gap: 12px;}
+  nav a {font-size: .8rem;}
+}
+
+/* Kartu proyek */
+#proyek article:not([hidden]) { display: flex; flex-direction: column; }
+
+#proyek .gambar {
+  order: -1;
+  overflow: hidden;
+  border: 1px solid #292323;
+  margin-bottom: 18px;
+}
+#proyek .gambar img {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border-radius: 0;
+  filter: saturate(.6);
+  transition: transform .7s, filter .5s;
+}
+#proyek article:hover .gambar img { transform: scale(1.05); filter: saturate(1); }
+
+#proyek h3 { font-size: 1.1rem; text-transform: uppercase; }
+#proyek h3::before {
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  font-size: 2rem;
+  color: var(--jingga);
+  margin-right: 12px;
+}
+#proyek article:nth-of-type(1) h3::before { content: "01"; }
+#proyek article:nth-of-type(2) h3::before { content: "02"; }
+#proyek article:nth-of-type(3) h3::before { content: "03"; }
+
+#proyek article:hover { border-color: var(--jingga); }
+
+/* Keahlian */
+#keahlian h3 {
+  font-size: .95rem;
+  color: var(--toska);
+  margin: 24px 0 10px;
+}
+
+#keahlian ul { gap: 8px; }
+
+#keahlian li {
+  background: var(--kartu);
+  border: 1px solid #292323;
+  border-radius: 0;
+  padding: 10px 16px;
+  font-size: .9rem;
+  transition: .25s;
+}
+
+#keahlian li:hover {
+  border-color: var(--jingga);
+  box-shadow: none;
+}
+
+/* Judul bagian */
+main section:not(#beranda) { border-top: 1px solid #292323; }
+main h2::after { content: "."; color: var(--jingga); }
+
+/* Footer */
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  border-top: 1px solid #292323;
+  font-size: .8rem;
+  color: var(--toska);
+}
+footer a { color: var(--teks); text-decoration: none; }
+footer a:hover { color: var(--jingga); }
+
+/* Tombol kembali ke atas */
+.ke-atas {
+  display: block;
+  width: fit-content;
+  margin: 8px auto 40px;
+  padding: 16px 36px;
+  background: var(--jingga);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: .25s;
+}
+
+.ke-atas:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(227, 43, 60, .35);
+}
+
+footer { justify-content: center; }
+
+/* Foto di bagian perjalanan */
+.waktu img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+  border: 1px solid #292323;
+  margin: 0 0 12px;
+}
+
+.waktu img[src$="sertifikat.jpg"] { object-fit: contain; background: var(--kartu); }
+
+h3 { font-family: 'Manrope', sans-serif; font-weight: 800; }
+
+/* Menu lebih hidup */
+nav { align-items: center; }
+
+nav a {
+  position: relative;
+  padding: 8px 0;
+  font-weight: 600;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--jingga);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s;
+}
+nav a:hover::after,
+nav a:focus-visible::after { transform: scaleX(1); }
+
+nav a[href="#kontak"] {
+  background: var(--jingga);
+  color: #fff;
+  padding: 8px 18px;
+}
+nav a[href="#kontak"]:hover { background: #bd0c22; }
+nav a[href="#kontak"]::after { display: none; }
+
+header { border-bottom-color: rgba(227, 43, 60, .45); }
+
+/* Tombol unduh CV */
+#beranda a.cv {
+  background: transparent;
+  color: var(--teks);
+  border: 1px solid var(--jingga);
+}
+#beranda a.cv:hover { background: var(--jingga); color: #fff; }

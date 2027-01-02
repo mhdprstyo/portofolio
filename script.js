@@ -36,7 +36,7 @@ const pengamat = new IntersectionObserver((daftar) => {
     if (d.isIntersecting) d.target.classList.remove('muncul');
   });
 });
-document.querySelectiorAll('section').forEach((s) => {
+document.querySelectorAll('section').forEach((s) => {
     s.classList.add('muncul');
     pengamat.observe(s);
 });
@@ -60,7 +60,7 @@ const titik = Array.from({ length: 70 }, () => ({
 
 function gambar() {
   ctx.clearRect(0, 0, kanvas.width, kanvas.height);
-  ctx.fillStyle = ctx.strokeStyle = 'rgba(125, 211, 192, 0.5)';
+  ctx.fillStyle = ctx.strokeStyle = 'rgba(227, 43, 60, 0.4)';
 
   titik.forEach((a) => {
     a.x += a.vx;
