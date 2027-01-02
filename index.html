@@ -1,14 +1,18 @@
 <!DOCTYPE html>
 <html lang="id" data-stock="paper">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Arsip Portofolio Muhammad Prasetyo, S.Kom — Lulusan Teknik Informatika UMMI. Pengembangan web, analisis data, dan machine learning.">
+    <meta name="description"
+        content="Arsip Portofolio Muhammad Prasetyo, S.Kom — Lulusan Teknik Informatika UMMI. Pengembangan web, analisis data, dan machine learning.">
     <title>Muhammad Prasetyo — Monograph &amp; Arsip</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
 
@@ -19,10 +23,11 @@
                 if (s === 'paper' || s === 'blueprint' || s === 'poster' || s === 'ink') {
                     document.documentElement.setAttribute('data-stock', s);
                 }
-            } catch (e) {}
+            } catch (e) { }
         })();
     </script>
 </head>
+
 <body>
     <!-- Subtle Interactive Drafting Background Canvas -->
     <canvas id="draftCanvas" aria-hidden="true"></canvas>
@@ -46,17 +51,22 @@
 
         <div class="topbar-right">
             <!-- Web Audio Mechanical Click Toggle -->
-            <button type="button" class="tb-btn" id="sfxToggle" aria-pressed="false" title="Efek suara tombol mekanikal">
+            <button type="button" class="tb-btn" id="sfxToggle" aria-pressed="false"
+                title="Efek suara tombol mekanikal">
                 <i class="fa-solid fa-volume-xmark" id="sfxIcon" aria-hidden="true"></i>
                 <span id="sfxLabel">SFX OFF</span>
             </button>
 
             <!-- Paper Stock Switcher -->
             <div class="stock-switch" role="group" aria-label="Pilih gaya kertas">
-                <button type="button" class="stock-dot is-active" data-stock-btn="paper" title="Paper Cream" aria-label="Tema Paper"></button>
-                <button type="button" class="stock-dot" data-stock-btn="blueprint" title="Blueprint Blue" aria-label="Tema Blueprint"></button>
-                <button type="button" class="stock-dot" data-stock-btn="poster" title="Poster Yellow" aria-label="Tema Poster"></button>
-                <button type="button" class="stock-dot" data-stock-btn="ink" title="Carbon Ink" aria-label="Tema Carbon Ink"></button>
+                <button type="button" class="stock-dot is-active" data-stock-btn="paper" title="Paper Cream"
+                    aria-label="Tema Paper"></button>
+                <button type="button" class="stock-dot" data-stock-btn="blueprint" title="Blueprint Blue"
+                    aria-label="Tema Blueprint"></button>
+                <button type="button" class="stock-dot" data-stock-btn="poster" title="Poster Yellow"
+                    aria-label="Tema Poster"></button>
+                <button type="button" class="stock-dot" data-stock-btn="ink" title="Carbon Ink"
+                    aria-label="Tema Carbon Ink"></button>
             </div>
         </div>
     </div>
@@ -175,7 +185,9 @@
                 </div>
 
                 <p class="hero-intro">
-                    Saya <strong>Muhammad Prasetyo</strong>, lulusan S1 Teknik Informatika Universitas Muhammadiyah Sukabumi. Tertarik pada pengembangan web, analisis data, dan machine learning — terbiasa bekerja teliti baik mandiri maupun dalam tim.
+                    Saya <strong>Muhammad Prasetyo</strong>, lulusan S1 Teknik Informatika Universitas Muhammadiyah
+                    Sukabumi. Tertarik pada pengembangan web, data analisis, dan IT support — terbiasa bekerja teliti
+                    baik mandiri maupun dalam tim.
                 </p>
 
                 <div class="hero-btns">
@@ -201,7 +213,8 @@
                     </div>
                     <div class="spec-cell accent-cell">
                         <span class="spec-k">IPK AKHIR</span>
-                        <span class="spec-v big-num"><span class="counter" data-target="3.44" data-decimals="2" data-comma="true">0</span></span>
+                        <span class="spec-v big-num"><span class="counter" data-target="3.44" data-decimals="2"
+                                data-comma="true">0</span></span>
                     </div>
                     <div class="spec-cell">
                         <span class="spec-k">PROYEK LIVE</span>
@@ -209,7 +222,8 @@
                     </div>
                     <div class="spec-cell">
                         <span class="spec-k">DATA SKRIPSI</span>
-                        <span class="spec-v"><span class="counter" data-target="8705" data-format="id">0</span> ulasan bersih</span>
+                        <span class="spec-v"><span class="counter" data-target="8705" data-format="id">0</span> ulasan
+                            bersih</span>
                     </div>
                     <div class="spec-cell">
                         <span class="spec-k">FOKUS PERAN</span>
@@ -223,10 +237,14 @@
                 <div class="sheet-top">
                     <span class="mono">LEMBAR 02 / PROYEK</span>
                     <div class="filter-strip" role="tablist" aria-label="Filter proyek">
-                        <button type="button" class="f-tab is-active" role="tab" aria-selected="true" data-filter="all">SEMUA (3)</button>
-                        <button type="button" class="f-tab" role="tab" aria-selected="false" data-filter="data">DATA &amp; ML</button>
-                        <button type="button" class="f-tab" role="tab" aria-selected="false" data-filter="fullstack">FULL-STACK</button>
-                        <button type="button" class="f-tab" role="tab" aria-selected="false" data-filter="frontend">FRONTEND</button>
+                        <button type="button" class="f-tab is-active" role="tab" aria-selected="true"
+                            data-filter="all">SEMUA (3)</button>
+                        <button type="button" class="f-tab" role="tab" aria-selected="false" data-filter="data">DATA
+                            &amp; ML</button>
+                        <button type="button" class="f-tab" role="tab" aria-selected="false"
+                            data-filter="fullstack">FULL-STACK</button>
+                        <button type="button" class="f-tab" role="tab" aria-selected="false"
+                            data-filter="frontend">FRONTEND</button>
                     </div>
                 </div>
 
@@ -245,14 +263,18 @@
                         </div>
 
                         <div class="proj-body">
-                            <button type="button" class="proj-plate" data-dossier="0" aria-label="Buka detail proyek Analisis Sentimen Pinjaman Online">
-                                <img src="img/sentimen.png" alt="Dashboard Analisis Sentimen Pinjaman Online" loading="lazy">
+                            <button type="button" class="proj-plate" data-dossier="0"
+                                aria-label="Buka detail proyek Analisis Sentimen Pinjaman Online">
+                                <img src="img/sentimen.png" alt="Dashboard Analisis Sentimen Pinjaman Online"
+                                    loading="lazy">
                                 <span class="plate-tag">BUKA DOSSIER ↗</span>
                             </button>
 
                             <div class="proj-info">
                                 <h3>Analisis Sentimen Pinjaman Online</h3>
-                                <p class="proj-desc">Dashboard interaktif analisis sentimen berbasis aspek (ABSA) dari 30.000 data scraping menjadi 8.705 ulasan bersih pada aspek penagihan, bunga, dan privasi.</p>
+                                <p class="proj-desc">Dashboard interaktif analisis sentimen berbasis aspek (ABSA) dari
+                                    30.000 data scraping menjadi 8.705 ulasan bersih pada aspek penagihan, bunga, dan
+                                    privasi.</p>
 
                                 <div class="proj-tags">
                                     <span>Python</span><span>TensorFlow</span><span>Flask</span><span>Pandas</span><span>Scikit-Learn</span>
@@ -263,11 +285,13 @@
                                         <span>DETAIL</span>
                                         <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
                                     </button>
-                                    <a href="https://analisis-sentimen-absa.vercel.app" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                    <a href="https://analisis-sentimen-absa.vercel.app" target="_blank"
+                                        rel="noopener noreferrer" class="key-btn key-sm">
                                         <span>LIVE</span>
                                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                                     </a>
-                                    <a href="https://github.com/mhdprstyo/analisis-sentimen-absa" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                    <a href="https://github.com/mhdprstyo/analisis-sentimen-absa" target="_blank"
+                                        rel="noopener noreferrer" class="key-btn key-sm">
                                         <i class="fa-brands fa-github" aria-hidden="true"></i>
                                         <span>REPO</span>
                                     </a>
@@ -285,14 +309,16 @@
                         </div>
 
                         <div class="proj-body">
-                            <button type="button" class="proj-plate" data-dossier="1" aria-label="Buka detail proyek Dzikir Tracker">
+                            <button type="button" class="proj-plate" data-dossier="1"
+                                aria-label="Buka detail proyek Dzikir Tracker">
                                 <img src="img/dzikir.png" alt="Aplikasi Dzikir Tracker" loading="lazy">
                                 <span class="plate-tag">BUKA DOSSIER ↗</span>
                             </button>
 
                             <div class="proj-info">
                                 <h3>Dzikir Tracker</h3>
-                                <p class="proj-desc">Aplikasi pelacak dzikir harian dengan penghitungan otomatis lewat suara, target harian, notifikasi audio, dan dukungan multi-profil.</p>
+                                <p class="proj-desc">Aplikasi pelacak dzikir harian dengan penghitungan otomatis lewat
+                                    suara, target harian, notifikasi audio, dan dukungan multi-profil.</p>
 
                                 <div class="proj-tags">
                                     <span>Laravel</span><span>SQLite</span><span>JavaScript</span><span>Blade</span><span>HTML</span><span>CSS</span>
@@ -303,11 +329,13 @@
                                         <span>DETAIL</span>
                                         <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
                                     </button>
-                                    <a href="https://dzikir-mprasetyo.vercel.app" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                    <a href="https://dzikir-mprasetyo.vercel.app" target="_blank"
+                                        rel="noopener noreferrer" class="key-btn key-sm">
                                         <span>LIVE</span>
                                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                                     </a>
-                                    <a href="https://github.com/mhdprstyo/dzikir-app" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                    <a href="https://github.com/mhdprstyo/dzikir-app" target="_blank"
+                                        rel="noopener noreferrer" class="key-btn key-sm">
                                         <i class="fa-brands fa-github" aria-hidden="true"></i>
                                         <span>REPO</span>
                                     </a>
@@ -325,14 +353,16 @@
                         </div>
 
                         <div class="proj-body">
-                            <button type="button" class="proj-plate" data-dossier="2" aria-label="Buka detail proyek Latihan SKD">
+                            <button type="button" class="proj-plate" data-dossier="2"
+                                aria-label="Buka detail proyek Latihan SKD">
                                 <img src="img/skd.png" alt="Halaman utama Latihan SKD" loading="lazy">
                                 <span class="plate-tag">BUKA DOSSIER ↗</span>
                             </button>
 
                             <div class="proj-info">
                                 <h3>Latihan SKD</h3>
-                                <p class="proj-desc">Simulasi latihan 190 soal TIU, TWK, dan TKP lengkap dengan timer petunjuk, petunjuk bertahap, penilaian otomatis, serta evaluasi ulang soal.</p>
+                                <p class="proj-desc">Simulasi latihan 190 soal TIU, TWK, dan TKP lengkap dengan timer
+                                    petunjuk, petunjuk bertahap, penilaian otomatis, serta evaluasi ulang soal.</p>
 
                                 <div class="proj-tags">
                                     <span>HTML</span><span>CSS</span><span>JavaScript</span>
@@ -343,11 +373,13 @@
                                         <span>DETAIL</span>
                                         <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
                                     </button>
-                                    <a href="https://latihan-skd-ss.vercel.app/" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                    <a href="https://latihan-skd-ss.vercel.app/" target="_blank"
+                                        rel="noopener noreferrer" class="key-btn key-sm">
                                         <span>LIVE</span>
                                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                                     </a>
-                                    <a href="https://github.com/mhdprstyo/latihan-skd" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                    <a href="https://github.com/mhdprstyo/latihan-skd" target="_blank"
+                                        rel="noopener noreferrer" class="key-btn key-sm">
                                         <i class="fa-brands fa-github" aria-hidden="true"></i>
                                         <span>REPO</span>
                                     </a>
@@ -374,35 +406,44 @@
                     <span class="readout-led" aria-hidden="true"></span>
                     <span class="readout-key" id="readoutKey">READY</span>
                     <span class="readout-sep">→</span>
-                    <span class="readout-desc" id="readoutDesc">Arahkan atau tekan salah satu tombol keahlian di bawah.</span>
+                    <span class="readout-desc" id="readoutDesc">Arahkan atau tekan salah satu tombol keahlian di
+                        bawah.</span>
                 </div>
 
                 <div class="keycap-groups reveal">
                     <div class="key-group">
                         <div class="group-label"><span>A</span> PROFESIONAL</div>
                         <div class="keycap-row">
-                            <button type="button" class="keycap" data-key="DATA ANALYSIS" data-desc="Pembersihan, eksplorasi, dan visualisasi data menjadi insight terukur.">
+                            <button type="button" class="keycap" data-key="DATA ANALYSIS"
+                                data-desc="Pembersihan, eksplorasi, dan visualisasi data menjadi insight terukur.">
                                 <i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Data Analysis</span>
                             </button>
-                            <button type="button" class="keycap" data-key="WEB DEVELOPMENT" data-desc="Merancang &amp; membangun aplikasi web responsif dari frontend hingga backend.">
+                            <button type="button" class="keycap" data-key="WEB DEVELOPMENT"
+                                data-desc="Merancang &amp; membangun aplikasi web responsif dari frontend hingga backend.">
                                 <i class="fa-solid fa-code" aria-hidden="true"></i><span>Web Development</span>
                             </button>
-                            <button type="button" class="keycap" data-key="AI & ML" data-desc="Pemodelan klasifikasi &amp; NLP seperti analisis sentimen berbasis LSTM.">
+                            <button type="button" class="keycap" data-key="AI & ML"
+                                data-desc="Pemodelan klasifikasi &amp; NLP seperti analisis sentimen berbasis LSTM.">
                                 <i class="fa-solid fa-brain" aria-hidden="true"></i><span>AI &amp; ML</span>
                             </button>
-                            <button type="button" class="keycap" data-key="DATABASE" data-desc="Pengelolaan basis data relasional, query analitik SQL &amp; SQLite.">
+                            <button type="button" class="keycap" data-key="DATABASE"
+                                data-desc="Pengelolaan basis data relasional, query analitik SQL &amp; SQLite.">
                                 <i class="fa-solid fa-database" aria-hidden="true"></i><span>Database &amp; Tools</span>
                             </button>
-                            <button type="button" class="keycap" data-key="FRAMEWORKS" data-desc="Penggunaan Laravel, Flask, TensorFlow, Pandas &amp; Scikit-Learn.">
+                            <button type="button" class="keycap" data-key="FRAMEWORKS"
+                                data-desc="Penggunaan Laravel, Flask, TensorFlow, Pandas &amp; Scikit-Learn.">
                                 <i class="fa-solid fa-cubes" aria-hidden="true"></i><span>Framework &amp; Lib</span>
                             </button>
-                            <button type="button" class="keycap" data-key="TEAMWORK" data-desc="Terbiasa berkolaborasi aktif maupun menyelesaikan tugas secara mandiri.">
+                            <button type="button" class="keycap" data-key="TEAMWORK"
+                                data-desc="Terbiasa berkolaborasi aktif maupun menyelesaikan tugas secara mandiri.">
                                 <i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Teamwork</span>
                             </button>
-                            <button type="button" class="keycap" data-key="MS OFFICE" data-desc="Pengolahan dokumen, spreadsheet, pelaporan &amp; presentasi kerja.">
+                            <button type="button" class="keycap" data-key="MS OFFICE"
+                                data-desc="Pengolahan dokumen, spreadsheet, pelaporan &amp; presentasi kerja.">
                                 <i class="fa-solid fa-file-excel" aria-hidden="true"></i><span>MS Office</span>
                             </button>
-                            <button type="button" class="keycap" data-key="DATA ENTRY" data-desc="Input, verifikasi, dan perapihan data dalam volume besar secara teliti.">
+                            <button type="button" class="keycap" data-key="DATA ENTRY"
+                                data-desc="Input, verifikasi, dan perapihan data dalam volume besar secara teliti.">
                                 <i class="fa-solid fa-keyboard" aria-hidden="true"></i><span>Data Entry</span>
                             </button>
                         </div>
@@ -411,22 +452,28 @@
                     <div class="key-group">
                         <div class="group-label"><span>B</span> BAHASA PEMROGRAMAN</div>
                         <div class="keycap-row">
-                            <button type="button" class="keycap is-accent" data-key="PYTHON" data-desc="Bahasa utama untuk data scraping, cleaning, ML/LSTM &amp; Flask API.">
+                            <button type="button" class="keycap is-accent" data-key="PYTHON"
+                                data-desc="Bahasa utama untuk data scraping, cleaning, ML/LSTM &amp; Flask API.">
                                 <i class="fa-brands fa-python" aria-hidden="true"></i><span>Python</span>
                             </button>
-                            <button type="button" class="keycap is-accent" data-key="JAVASCRIPT" data-desc="Interaktivitas UI, DOM, animasi &amp; fitur aplikasi berbasis browser.">
+                            <button type="button" class="keycap is-accent" data-key="JAVASCRIPT"
+                                data-desc="Interaktivitas UI, DOM, animasi &amp; fitur aplikasi berbasis browser.">
                                 <i class="fa-brands fa-js" aria-hidden="true"></i><span>JavaScript</span>
                             </button>
-                            <button type="button" class="keycap" data-key="PHP" data-desc="Backend web dinamis bersama ekosistem Laravel &amp; Blade templating.">
+                            <button type="button" class="keycap" data-key="PHP"
+                                data-desc="Backend web dinamis bersama ekosistem Laravel &amp; Blade templating.">
                                 <i class="fa-brands fa-php" aria-hidden="true"></i><span>PHP</span>
                             </button>
-                            <button type="button" class="keycap" data-key="HTML / CSS" data-desc="Markup semantik, layout responsif &amp; antarmuka web modern.">
+                            <button type="button" class="keycap" data-key="HTML / CSS"
+                                data-desc="Markup semantik, layout responsif &amp; antarmuka web modern.">
                                 <i class="fa-brands fa-html5" aria-hidden="true"></i><span>HTML / CSS</span>
                             </button>
-                            <button type="button" class="keycap is-accent" data-key="SQL" data-desc="Tersertifikasi HackerRank SQL (Advanced) — query kompleks &amp; optimasi.">
+                            <button type="button" class="keycap is-accent" data-key="SQL"
+                                data-desc="Tersertifikasi HackerRank SQL (Advanced) — query kompleks &amp; optimasi.">
                                 <i class="fa-solid fa-database" aria-hidden="true"></i><span>SQL</span>
                             </button>
-                            <button type="button" class="keycap" data-key="C / C++" data-desc="Fondasi algoritma, struktur data &amp; logika pemrograman terstruktur.">
+                            <button type="button" class="keycap" data-key="C / C++"
+                                data-desc="Fondasi algoritma, struktur data &amp; logika pemrograman terstruktur.">
                                 <i class="fa-solid fa-code-branch" aria-hidden="true"></i><span>C / C++</span>
                             </button>
                         </div>
@@ -435,13 +482,16 @@
                     <div class="key-group">
                         <div class="group-label"><span>C</span> FRAMEWORK &amp; TOOLS</div>
                         <div class="keycap-row">
-                            <button type="button" class="keycap is-stamp" data-key="LARAVEL" data-desc="Framework PHP full-stack yang digunakan pada aplikasi Dzikir Tracker.">
+                            <button type="button" class="keycap is-stamp" data-key="LARAVEL"
+                                data-desc="Framework PHP full-stack yang digunakan pada aplikasi Dzikir Tracker.">
                                 <i class="fa-brands fa-laravel" aria-hidden="true"></i><span>Laravel</span>
                             </button>
-                            <button type="button" class="keycap" data-key="GITHUB" data-desc="Kontrol versi Git, manajemen repositori proyek &amp; kolaborasi kode.">
+                            <button type="button" class="keycap" data-key="GITHUB"
+                                data-desc="Kontrol versi Git, manajemen repositori proyek &amp; kolaborasi kode.">
                                 <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
                             </button>
-                            <button type="button" class="keycap" data-key="VS CODE" data-desc="Editor pengembangan utama untuk web, Python &amp; debugging harian.">
+                            <button type="button" class="keycap" data-key="VS CODE"
+                                data-desc="Editor pengembangan utama untuk web, Python &amp; debugging harian.">
                                 <i class="fa-solid fa-laptop-code" aria-hidden="true"></i><span>VS Code</span>
                             </button>
                         </div>
@@ -467,9 +517,13 @@
                         <div class="sprockets" aria-hidden="true">
                             <i></i><i></i><i></i><i></i><i></i><i></i>
                         </div>
-                        <button type="button" class="proof-img-btn" data-lightbox-img="img/kuliah.jpg" data-lightbox-title="S1 Teknik Informatika — UMMI" data-lightbox-desc="Universitas Muhammadiyah Sukabumi, 2022–2026. IPK 3,44.">
-                            <img src="img/kuliah.jpg" alt="Wisuda S1 Teknik Informatika Universitas Muhammadiyah Sukabumi" loading="lazy">
-                            <span class="proof-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+                        <button type="button" class="proof-img-btn" data-lightbox-img="img/kuliah.jpg"
+                            data-lightbox-title="S1 Teknik Informatika — UMMI"
+                            data-lightbox-desc="Universitas Muhammadiyah Sukabumi, 2022–2026. IPK 3,44.">
+                            <img src="img/kuliah.jpg"
+                                alt="Wisuda S1 Teknik Informatika Universitas Muhammadiyah Sukabumi" loading="lazy">
+                            <span class="proof-zoom"><i class="fa-solid fa-magnifying-glass-plus"
+                                    aria-hidden="true"></i></span>
                         </button>
                         <figcaption class="proof-meta">
                             <div class="pm-top"><span>FRAME 01</span><span>2022–2026</span></div>
@@ -483,9 +537,12 @@
                         <div class="sprockets" aria-hidden="true">
                             <i></i><i></i><i></i><i></i><i></i><i></i>
                         </div>
-                        <button type="button" class="proof-img-btn is-doc" data-lightbox-img="img/sql.jpg" data-lightbox-title="Sertifikasi SQL (Advanced) — HackerRank" data-lightbox-desc="Diperoleh 23 Juni 2026 · ID: FBB0EA7A47A9.">
+                        <button type="button" class="proof-img-btn is-doc" data-lightbox-img="img/sql.jpg"
+                            data-lightbox-title="Sertifikasi SQL (Advanced) — HackerRank"
+                            data-lightbox-desc="Diperoleh 23 Juni 2026 · ID: FBB0EA7A47A9.">
                             <img src="img/sql.jpg" alt="Sertifikat SQL Advanced HackerRank" loading="lazy">
-                            <span class="proof-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+                            <span class="proof-zoom"><i class="fa-solid fa-magnifying-glass-plus"
+                                    aria-hidden="true"></i></span>
                         </button>
                         <figcaption class="proof-meta">
                             <div class="pm-top"><span>FRAME 02</span><span>JUN 2026</span></div>
@@ -499,9 +556,13 @@
                         <div class="sprockets" aria-hidden="true">
                             <i></i><i></i><i></i><i></i><i></i><i></i>
                         </div>
-                        <button type="button" class="proof-img-btn is-doc" data-lightbox-img="img/mpk.jpg" data-lightbox-title="Bendahara MPK — SMAN 2 Kota Sukabumi" data-lightbox-desc="Periode 2020–2021. Mengelola dana dan menyusun laporan keuangan.">
-                            <img src="img/mpk.jpg" alt="Sertifikat Bendahara MPK SMA Negeri 2 Kota Sukabumi" loading="lazy">
-                            <span class="proof-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+                        <button type="button" class="proof-img-btn is-doc" data-lightbox-img="img/mpk.jpg"
+                            data-lightbox-title="Bendahara MPK — SMAN 2 Kota Sukabumi"
+                            data-lightbox-desc="Periode 2020–2021. Mengelola dana dan menyusun laporan keuangan.">
+                            <img src="img/mpk.jpg" alt="Sertifikat Bendahara MPK SMA Negeri 2 Kota Sukabumi"
+                                loading="lazy">
+                            <span class="proof-zoom"><i class="fa-solid fa-magnifying-glass-plus"
+                                    aria-hidden="true"></i></span>
                         </button>
                         <figcaption class="proof-meta">
                             <div class="pm-top"><span>FRAME 03</span><span>2020–2021</span></div>
@@ -528,9 +589,11 @@
                         <h2>Mari terhubung &amp; mulai berdiskusi.</h2>
                         <div class="copied-stamp" id="copiedStamp" aria-hidden="true">TERSALIN ✓</div>
                     </div>
-                    <p class="dispatch-sub">Terbuka untuk peluang kerja penuh waktu, magang, proyek freelance, maupun kolaborasi di bidang pengembangan web dan data.</p>
+                    <p class="dispatch-sub">Terbuka untuk peluang kerja penuh waktu, magang, proyek freelance, maupun
+                        kolaborasi di bidang pengembangan web dan data.</p>
 
-                    <button type="button" class="key-btn key-primary key-lg" id="copyEmailBtn" data-email="prasetyomuhammad55@gmail.com">
+                    <button type="button" class="key-btn key-primary key-lg" id="copyEmailBtn"
+                        data-email="prasetyomuhammad55@gmail.com">
                         <i class="fa-regular fa-copy" aria-hidden="true"></i>
                         <span>SALIN: prasetyomuhammad55@gmail.com</span>
                     </button>
@@ -541,17 +604,20 @@
                             <span class="dl-v">prasetyomuhammad55@gmail.com</span>
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </a>
-                        <a href="https://wa.me/6289617095839" target="_blank" rel="noopener noreferrer" class="disp-link">
+                        <a href="https://wa.me/6289617095839" target="_blank" rel="noopener noreferrer"
+                            class="disp-link">
                             <span class="dl-k">02 // WHATSAPP</span>
                             <span class="dl-v">+62 896-1709-5839</span>
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </a>
-                        <a href="https://linkedin.com/in/muhammad-prasetyo-982b41364/" target="_blank" rel="noopener noreferrer" class="disp-link">
+                        <a href="https://linkedin.com/in/muhammad-prasetyo-982b41364/" target="_blank"
+                            rel="noopener noreferrer" class="disp-link">
                             <span class="dl-k">03 // LINKEDIN</span>
                             <span class="dl-v">in/muhammad-prasetyo-982b41364</span>
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </a>
-                        <a href="https://github.com/mhdprstyo" target="_blank" rel="noopener noreferrer" class="disp-link">
+                        <a href="https://github.com/mhdprstyo" target="_blank" rel="noopener noreferrer"
+                            class="disp-link">
                             <span class="dl-k">04 // GITHUB</span>
                             <span class="dl-v">github.com/mhdprstyo</span>
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
@@ -571,7 +637,8 @@
     <!-- ================================================================
          SLIDE-OVER PROJECT DOSSIER DRAWER
          ================================================================ -->
-    <div class="drawer" id="dossierDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dossierTitle">
+    <div class="drawer" id="dossierDrawer" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-labelledby="dossierTitle">
         <div class="drawer-backdrop" data-close-drawer></div>
         <div class="drawer-panel">
             <div class="drawer-top">
@@ -596,7 +663,8 @@
                 <div class="drawer-tags" id="dossierTags"></div>
 
                 <div class="drawer-actions">
-                    <a id="dossierLive" href="#" target="_blank" rel="noopener noreferrer" class="key-btn key-primary key-lg">
+                    <a id="dossierLive" href="#" target="_blank" rel="noopener noreferrer"
+                        class="key-btn key-primary key-lg">
                         <span>LIHAT WEBSITE</span>
                         <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                     </a>
@@ -612,7 +680,8 @@
     <!-- ================================================================
          CERTIFICATE / PHOTO LIGHTBOX
          ================================================================ -->
-    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-labelledby="lightboxTitle">
         <div class="lightbox-backdrop" data-close-lightbox></div>
         <div class="lightbox-card">
             <div class="lightbox-bar">
@@ -634,4 +703,5 @@
 
     <script src="script.js"></script>
 </body>
+
 </html>
