@@ -1,189 +1,634 @@
 <!DOCTYPE html>
-<html lang="id">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Muhammad Prasetyo  |  Portofolio</title>
-        
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-        <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
-        <canvas id="partikel"></canvas>
-        <header>
-            <a class="logo" href="#beranda">PRASETYO<span>.</span></a>
-            <nav>
-                <a href="#tentang">Tentang</a>
-                <a href="#proyek">Proyek</a>
-                <a href="#keahlian">Keahlian</a>
-                <a href="#kontak">Kontak</a>
-            </nav>
-        </header>
+<html lang="id" data-stock="paper">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Arsip Portofolio Muhammad Prasetyo, S.Kom — Lulusan Teknik Informatika UMMI. Pengembangan web, analisis data, dan machine learning.">
+    <title>Muhammad Prasetyo — Monograph &amp; Arsip</title>
 
-        <main>
-            <section id="beranda">
-                <div>
-                    <h1>Muhammad Prasetyo</h1>
-                    <p class="peran"><span id="ketik">Web Developer</span></p>
-                    <p>Lulusan Teknik Informatika yang membangun aplikasi web dan mengolah data</p>
-                    <a href="#proyek"><i class="fa-solid fa-code"></i> Lihat proyek</a>
-                    <a class="wa" href="https://wa.me/6289617095839" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-                    <a class="cv" href="cv.pdf" download="CV Muhammad Prasetyo.pdf"><i class="fa-solid fa-download"></i>Unduh CV</a>
-                    <div class="angka">
-                        <div><b>3</b>Proyek</div>
-                        <div><b>3,44</b>IPK</div>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script>
+        (function () {
+            try {
+                const s = localStorage.getItem('mp-stock');
+                if (s === 'paper' || s === 'blueprint' || s === 'poster' || s === 'ink') {
+                    document.documentElement.setAttribute('data-stock', s);
+                }
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+    <!-- Top Technical Telemetry Bar -->
+    <div class="topbar">
+        <div class="topbar-left">
+            <a href="#beranda" class="tb-brand">
+                <span class="tb-square" aria-hidden="true"></span>
+                <span>PRASETYO.ARCHIVE</span>
+            </a>
+            <span class="tb-sep" aria-hidden="true">/</span>
+            <span class="tb-meta">EDISI 2026–2027</span>
+        </div>
+
+        <div class="topbar-mid" aria-hidden="true">
+            <span id="coordReadout">X:0000 Y:0000</span>
+            <span class="tb-sep">|</span>
+            <span id="clockReadout">WIB --:--:--</span>
+        </div>
+
+        <div class="topbar-right">
+            <!-- Web Audio Mechanical Click Toggle -->
+            <button type="button" class="tb-btn" id="sfxToggle" aria-pressed="false" title="Efek suara tombol mekanikal">
+                <i class="fa-solid fa-volume-xmark" id="sfxIcon" aria-hidden="true"></i>
+                <span id="sfxLabel">SFX OFF</span>
+            </button>
+
+            <!-- Paper Stock Switcher -->
+            <div class="stock-switch" role="group" aria-label="Pilih gaya kertas">
+                <button type="button" class="stock-dot is-active" data-stock-btn="paper" title="Paper Cream" aria-label="Tema Paper"></button>
+                <button type="button" class="stock-dot" data-stock-btn="blueprint" title="Blueprint Blue" aria-label="Tema Blueprint"></button>
+                <button type="button" class="stock-dot" data-stock-btn="poster" title="Poster Yellow" aria-label="Tema Poster"></button>
+                <button type="button" class="stock-dot" data-stock-btn="ink" title="Carbon Ink" aria-label="Tema Carbon Ink"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Sticky Jump Bar -->
+    <nav class="mobile-strip" aria-label="Navigasi cepat mobile">
+        <a href="#tentang">01 Tentang</a>
+        <a href="#proyek">02 Proyek</a>
+        <a href="#keahlian">03 Skill</a>
+        <a href="#arsip">04 Arsip</a>
+        <a href="#kontak">05 Kontak</a>
+    </nav>
+
+    <!-- Main Architectural Two-Column Monograph Frame -->
+    <div class="frame-shell">
+        <!-- ================================================================
+             LEFT STICKY CONTROL RAIL (Poster Portrait + Numbered Index)
+             ================================================================ -->
+        <aside class="rail" id="rail">
+            <div class="rail-inner">
+                <div class="rail-head">
+                    <span class="mono">DOC // MP-001</span>
+                    <span class="mono badge-open">TERSEDIA</span>
+                </div>
+
+                <!-- Poster Portrait Plate with Drafting Registration Marks -->
+                <div class="portrait-plate">
+                    <span class="reg tl" aria-hidden="true">+</span>
+                    <span class="reg tr" aria-hidden="true">+</span>
+                    <span class="reg bl" aria-hidden="true">+</span>
+                    <span class="reg br" aria-hidden="true">+</span>
+
+                    <div class="plate-bg">
+                        <span class="plate-bg-num" aria-hidden="true">26</span>
+                        <img src="img/foto.png" alt="Muhammad Prasetyo, S.Kom" class="plate-img">
+                    </div>
+
+                    <div class="plate-caption">
+                        <span>FIG. 01 — M. PRASETYO</span>
+                        <span>S.KOM / UMMI</span>
                     </div>
                 </div>
-                <div class="bingkai-foto">
-                    <img class="foto" src="img/foto.png" alt="Foto Muhammad Prasetyo">
-                </div>
-            </section>
 
-            <section id="tentang">
-                <h2>Tentang saya</h2>
-                <p>Saya lulusan S1 Teknik Informatika Universitas Muhammadiyah Sukabumi. Saya tertarik pada pengembangan web, analisis data, dan machine learning, dan terbiasa bekerja mandiri maupun dalam tim.</p>
-            </section>
-
-            <section id="proyek">
-                <h2>Proyek saya</h2>
-                
-                <div class="tab">
-                    <button type="button">Analisis Sentimen</button>
-                    <button type="button">Dzikir Tracker</button>
-                    <button type="button">Latihan SKD</button>
+                <!-- Identity Block -->
+                <div class="rail-id">
+                    <div class="rail-name">Muhammad Prasetyo</div>
+                    <p class="rail-role" id="roleDisplay">Web Developer · Data Analyst</p>
                 </div>
 
-                <article>
-                    <h3>Analisis Sentimen Pinjaman Online (Skripsi)</h3>
-                    <div class="gambar"><img src="img/sentimen.png" alt="Dashboard Analisis Sentimen"></div>
-                    <ul class="fitur">
-                        <li><i class="fa-solid fa-broom"></i> 30.000 data scraping jadi 8.705 ulasan bersih</li>
-                        <li><i class="fa-solid fa-magnifying-glass-chart"></i> Analisis aspek penagihan, bunga, dan privasi</li>
-                        <li><i class="fa-solid fa-chart-pie"></i> Dashboard interaktif</li>
-                    </ul>
-                    <ul class="tools">
-                        <li><i class="fa-brands fa-python"></i> Python</li>
-                        <li><i class="fa-solid fa-brain"></i> TensorFlow</li>
-                        <li><i class="fa-solid fa-flask"></i> Flask</li>
-                        <li> Pandas</li>
-                        <li> Scikit-Learn</li>
-                    </ul>
-                    <div class="link">
-                    <a href="https://github.com/mhdprstyo/analisis-sentimen-absa" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-                    <a class="demo" href="https://analisis-sentimen-absa.vercel.app" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat website</a>
+                <!-- Numbered Index Navigation -->
+                <nav class="rail-nav" aria-label="Daftar isi">
+                    <a href="#tentang" class="is-active" data-section="tentang">
+                        <span class="rn-idx">01</span>
+                        <span class="rn-txt">Ringkasan &amp; Spec</span>
+                        <span class="rn-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="#proyek" data-section="proyek">
+                        <span class="rn-idx">02</span>
+                        <span class="rn-txt">Proyek Pilihan (03)</span>
+                        <span class="rn-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="#keahlian" data-section="keahlian">
+                        <span class="rn-idx">03</span>
+                        <span class="rn-txt">Papan Keahlian</span>
+                        <span class="rn-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="#arsip" data-section="arsip">
+                        <span class="rn-idx">04</span>
+                        <span class="rn-txt">Perjalanan &amp; Sertifikat</span>
+                        <span class="rn-arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="#kontak" data-section="kontak">
+                        <span class="rn-idx">05</span>
+                        <span class="rn-txt">Lembar Kontak</span>
+                        <span class="rn-arrow" aria-hidden="true">→</span>
+                    </a>
+                </nav>
+
+                <!-- Tactile Rail Actions -->
+                <div class="rail-actions">
+                    <a href="cv.pdf" download="CV Muhammad Prasetyo.pdf" class="key-btn key-primary">
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        <span>UNDUH CV.PDF</span>
+                    </a>
+                    <a href="https://wa.me/6289617095839" target="_blank" rel="noopener noreferrer" class="key-btn">
+                        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                        <span>WA</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ================================================================
+             RIGHT INTERACTIVE DOCUMENT CANVAS
+             ================================================================ -->
+        <main class="canvas">
+            <!-- SHEET 00/01: HERO STATEMENT & HARDWARE SPEC TABLE -->
+            <section id="beranda" class="sheet sheet-hero">
+                <div id="tentang" class="anchor-offset"></div>
+
+                <div class="sheet-top">
+                    <span class="mono">LEMBAR 01 / RINGKASAN</span>
+                    <span class="mono">SUKABUMI · ID</span>
+                </div>
+
+                <div class="hero-stamp-wrap">
+                    <h1 class="poster-h1">
+                        MEMBANGUN<br>
+                        <span class="ink-accent">WEB</span> &amp; MENGOLAH<br>
+                        <span class="ink-underline">DATA</span> NYATA.
+                    </h1>
+                    <div class="rubber-stamp" aria-hidden="true">
+                        <span>S.KOM</span>
+                        <small>UMMI 2026</small>
                     </div>
-                </article>
+                </div>
 
-                <article>
-                    <h3>Dzikir Tracker</h3>
-                    <div class="gambar"><img src="img/dzikir.png" alt="Halaman Dzikir Trancker"></div>
-                    <ul class="fitur">
-                        <li><i class="fa-solid fa-microphone"></i> Hitung otomatis lewat suara</li>
-                        <li><i class="fa-solid fa-bullseye"></i> Target harian</li>
-                        <li><i class="fa-solid fa-bell"></i> Notifikasi audio</li>
-                        <li><i class="fa-solid fa-users"></i> Multi-profil</li>
-                    </ul>
-                    <ul class="tools">
-                        <li><i class="fa-brands fa-laravel"></i> Laravel</li>
-                        <li><i class="fa-solid fa-database"></i> SQLite</li>
-                        <li><i class="fa-brands fa-js"></i> javaScript</li>
-                        <li>Blade</li>
-                        <li><i class="fa-brands fa-html5"></i>  HTML</li>
-                        <li><i class="fa-brands fa-css3-alt"></i> CSS</li>
-                    </ul>
-                    <div class="link">
-                    <a href="https://github.com/mhdprstyo/dzikir-app" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-                    <a class="demo" href="https://dzikir-mprasetyo.vercel.app" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat website</a>
+                <p class="hero-intro">
+                    Saya <strong>Muhammad Prasetyo</strong>, lulusan S1 Teknik Informatika Universitas Muhammadiyah Sukabumi. Tertarik pada pengembangan web, analisis data, dan machine learning — terbiasa bekerja teliti baik mandiri maupun dalam tim.
+                </p>
+
+                <div class="hero-btns">
+                    <a href="#proyek" class="key-btn key-primary key-lg">
+                        <span>LIHAT 03 PROYEK</span>
+                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                    </a>
+                    <a href="cv.pdf" download="CV Muhammad Prasetyo.pdf" class="key-btn key-lg">
+                        <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                        <span>UNDUH CV</span>
+                    </a>
+                </div>
+
+                <!-- Exposed Technical Specification Table -->
+                <div class="spec-grid">
+                    <div class="spec-cell">
+                        <span class="spec-k">PENDIDIKAN</span>
+                        <span class="spec-v">S1 Teknik Informatika</span>
                     </div>
-                </article>
-
-                <article>
-                    <h3>Latihan SKD</h3>
-                    <div class="gambar"><img src="img/skd.png" alt="Halaman Latihan SKD"></div>
-                    <ul class="fitur">
-                        <li><i class="fa-solid fa-book"></i> 190 soal latihan TIU, TWK, dan TKP</li>
-                        <li><i class="fa-solid fa-stopwatch"></i> Timer petunjuk</li>
-                        <li><i class="fa-solid fa-list-ol"></i> Petunjuk bertahap</li>
-                        <li><i class="fa-solid fa-square-check"></i> Penilaian Otomatis</li>
-                        <li><i class="fa-solid fa-rotate-right"></i> Evaluasi hasil dan ulang soal yang belum tepat</li>
-                    </ul>
-                    <ul class="tools">
-                        <li><i class="fa-brands fa-html5"></i> HTML</li>
-                        <li><i class="fa-brands fa-css3-alt"></i> CSS</li>
-                        <li><i class="fa-brands fa-js"></i> JavaScript</li>
-                    </ul>
-                    <div class="link">
-                    <a href="https://github.com/mhdprstyo/latihan-skd" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-                    <a class="demo" href="https://latihan-skd-ss.vercel.app/" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i> Lihat website</a>
+                    <div class="spec-cell">
+                        <span class="spec-k">INSTITUSI</span>
+                        <span class="spec-v">UMMI (2022–2026)</span>
                     </div>
-                </article>
-            </section>
-
-            <section id="keahlian">
-                <h2>Keahlian saya</h2>
-                <h3>Profesional</h3>
-                <ul>
-                    <li>Data Analysis</li>
-                    <li>Web Development</li>
-                    <li>AI &amp; Machine Learning</li>
-                    <li>Database &amp; Tools</li>
-                    <li>Framework &amp; Library</li>
-                    <li>Teamwork</li>
-                    <li>Ms Office</li>
-                    <li>Data Entry</li>
-                </ul>
-                <h3>Bahasa</h3>
-                <ul>
-                    <li>Python</li>
-                    <li>JavaScript</li>
-                    <li>PHP</li>
-                    <li>HTML/CSS</li>
-                    <li>SQL</li>
-                    <li>C dan C++</li>
-                </ul>
-                <h3>Framework dan tools</h3>
-                <ul>
-                    <li>Laravel</li>
-                    <li>Github</li>
-                    <li>VS Code</li>
-                </ul>
-            </section>
-
-            <section id="perjalanan">
-                <h2>Perjalanan saya</h2>
-                <div class="waktu">
-                    <img src="img/kuliah.jpg" alt="Wisuda S1 Teknik Informatika">
-                    <h3>S1 Teknik Informatika</h3>
-                    <p>Universitas Muhammadiyah Sukabumi, 2022-2026. IPK 3,44.</p>
-                </div>
-                <div class="waktu">
-                    <img src="img/mpk.jpg" alt="Sertifikat Berdahara MPK">
-                    <h3>Bendahara MPK</h3>
-                    <p>SMA Negeri 2 Kota Sukabumi, 2020-2021. Mengelola dana dan menyusun laporan keuangan</p>
-                </div>
-                <div class="waktu">
-                    <img src="img/sql.jpg" alt="Sertifikat SQL Advanced HackerRank">
-                    <h3>Sertifikasi SQL Advanced</h3>
-                    <p>HackerRank.</p>
+                    <div class="spec-cell accent-cell">
+                        <span class="spec-k">IPK AKHIR</span>
+                        <span class="spec-v big-num"><span class="counter" data-target="3.44" data-decimals="2" data-comma="true">0</span></span>
+                    </div>
+                    <div class="spec-cell">
+                        <span class="spec-k">PROYEK LIVE</span>
+                        <span class="spec-v big-num">0<span class="counter" data-target="3">0</span></span>
+                    </div>
+                    <div class="spec-cell">
+                        <span class="spec-k">DATA SKRIPSI</span>
+                        <span class="spec-v"><span class="counter" data-target="8705" data-format="id">0</span> ulasan bersih</span>
+                    </div>
+                    <div class="spec-cell">
+                        <span class="spec-k">FOKUS PERAN</span>
+                        <span class="spec-v">Web · Data · IT Support</span>
+                    </div>
                 </div>
             </section>
 
-            <section id="kontak">
-                <h2>Kontak Saya</h2>
-                <p><a href="mailto:prasetyomuhammad55@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a></p>
-                <p><a href="https://wa.me/6289617095839"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></p>
-                <p><a href="https://linkedin.com/in/muhammad-prasetyo-982b41364/"><i class="fa-brands fa-linkedin"></i> LinkedIn</a></p>
-                <p><a href="https://github.com/mhdprstyo"><i class="fa-brands fa-github"></i> GitHub</a></p>
+            <!-- SHEET 02: INTERACTIVE PROJECT ARCHIVE -->
+            <section id="proyek" class="sheet">
+                <div class="sheet-top">
+                    <span class="mono">LEMBAR 02 / PROYEK</span>
+                    <div class="filter-strip" role="tablist" aria-label="Filter proyek">
+                        <button type="button" class="f-tab is-active" role="tab" aria-selected="true" data-filter="all">SEMUA (3)</button>
+                        <button type="button" class="f-tab" role="tab" aria-selected="false" data-filter="data">DATA &amp; ML</button>
+                        <button type="button" class="f-tab" role="tab" aria-selected="false" data-filter="fullstack">FULL-STACK</button>
+                        <button type="button" class="f-tab" role="tab" aria-selected="false" data-filter="frontend">FRONTEND</button>
+                    </div>
+                </div>
+
+                <div class="sheet-heading-row">
+                    <h2>Proyek Pilihan</h2>
+                    <span class="mono muted">ARAHKAN KURSOR UNTUK WARNA · KLIK UNTUK DOSSIER</span>
+                </div>
+
+                <div class="archive-list">
+                    <!-- Project A -->
+                    <article class="proj-item reveal" data-category="data">
+                        <div class="proj-head">
+                            <span class="proj-fig">FIG. A</span>
+                            <span class="proj-cat">SKRIPSI // DATA &amp; ML</span>
+                            <span class="proj-live">● LIVE</span>
+                        </div>
+
+                        <div class="proj-body">
+                            <button type="button" class="proj-plate" data-dossier="0" aria-label="Buka detail proyek Analisis Sentimen Pinjaman Online">
+                                <img src="img/sentimen.png" alt="Dashboard Analisis Sentimen Pinjaman Online" loading="lazy">
+                                <span class="plate-tag">BUKA DOSSIER ↗</span>
+                            </button>
+
+                            <div class="proj-info">
+                                <h3>Analisis Sentimen Pinjaman Online</h3>
+                                <p class="proj-desc">Dashboard interaktif analisis sentimen berbasis aspek (ABSA) dari 30.000 data scraping menjadi 8.705 ulasan bersih pada aspek penagihan, bunga, dan privasi.</p>
+
+                                <div class="proj-tags">
+                                    <span>Python</span><span>TensorFlow</span><span>Flask</span><span>Pandas</span><span>Scikit-Learn</span>
+                                </div>
+
+                                <div class="proj-links">
+                                    <button type="button" class="key-btn key-primary key-sm" data-dossier="0">
+                                        <span>DETAIL</span>
+                                        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                                    </button>
+                                    <a href="https://analisis-sentimen-absa.vercel.app" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                        <span>LIVE</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    </a>
+                                    <a href="https://github.com/mhdprstyo/analisis-sentimen-absa" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        <span>REPO</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project B -->
+                    <article class="proj-item reveal" data-category="fullstack">
+                        <div class="proj-head">
+                            <span class="proj-fig">FIG. B</span>
+                            <span class="proj-cat">WEB APP // FULL-STACK</span>
+                            <span class="proj-live">● LIVE</span>
+                        </div>
+
+                        <div class="proj-body">
+                            <button type="button" class="proj-plate" data-dossier="1" aria-label="Buka detail proyek Dzikir Tracker">
+                                <img src="img/dzikir.png" alt="Aplikasi Dzikir Tracker" loading="lazy">
+                                <span class="plate-tag">BUKA DOSSIER ↗</span>
+                            </button>
+
+                            <div class="proj-info">
+                                <h3>Dzikir Tracker</h3>
+                                <p class="proj-desc">Aplikasi pelacak dzikir harian dengan penghitungan otomatis lewat suara, target harian, notifikasi audio, dan dukungan multi-profil.</p>
+
+                                <div class="proj-tags">
+                                    <span>Laravel</span><span>SQLite</span><span>JavaScript</span><span>Blade</span><span>HTML</span><span>CSS</span>
+                                </div>
+
+                                <div class="proj-links">
+                                    <button type="button" class="key-btn key-primary key-sm" data-dossier="1">
+                                        <span>DETAIL</span>
+                                        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                                    </button>
+                                    <a href="https://dzikir-mprasetyo.vercel.app" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                        <span>LIVE</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    </a>
+                                    <a href="https://github.com/mhdprstyo/dzikir-app" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        <span>REPO</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project C -->
+                    <article class="proj-item reveal" data-category="frontend">
+                        <div class="proj-head">
+                            <span class="proj-fig">FIG. C</span>
+                            <span class="proj-cat">PLATFORM // FRONTEND</span>
+                            <span class="proj-live">● LIVE</span>
+                        </div>
+
+                        <div class="proj-body">
+                            <button type="button" class="proj-plate" data-dossier="2" aria-label="Buka detail proyek Latihan SKD">
+                                <img src="img/skd.png" alt="Halaman utama Latihan SKD" loading="lazy">
+                                <span class="plate-tag">BUKA DOSSIER ↗</span>
+                            </button>
+
+                            <div class="proj-info">
+                                <h3>Latihan SKD</h3>
+                                <p class="proj-desc">Simulasi latihan 190 soal TIU, TWK, dan TKP lengkap dengan timer petunjuk, petunjuk bertahap, penilaian otomatis, serta evaluasi ulang soal.</p>
+
+                                <div class="proj-tags">
+                                    <span>HTML</span><span>CSS</span><span>JavaScript</span>
+                                </div>
+
+                                <div class="proj-links">
+                                    <button type="button" class="key-btn key-primary key-sm" data-dossier="2">
+                                        <span>DETAIL</span>
+                                        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+                                    </button>
+                                    <a href="https://latihan-skd-ss.vercel.app/" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                        <span>LIVE</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                    </a>
+                                    <a href="https://github.com/mhdprstyo/latihan-skd" target="_blank" rel="noopener noreferrer" class="key-btn key-sm">
+                                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                                        <span>REPO</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- SHEET 03: TACTILE MECHANICAL KEYCAP SKILLS BOARD -->
+            <section id="keahlian" class="sheet">
+                <div class="sheet-top">
+                    <span class="mono">LEMBAR 03 / KEAHLIAN</span>
+                    <span class="mono">TEKAN TOMBOL UNTUK INSPEKSI</span>
+                </div>
+
+                <div class="sheet-heading-row">
+                    <h2>Papan Keahlian</h2>
+                </div>
+
+                <!-- Live Readout Display (Teenage Engineering Style) -->
+                <div class="readout-bar" aria-live="polite">
+                    <span class="readout-led" aria-hidden="true"></span>
+                    <span class="readout-key" id="readoutKey">READY</span>
+                    <span class="readout-sep">→</span>
+                    <span class="readout-desc" id="readoutDesc">Arahkan atau tekan salah satu tombol keahlian di bawah.</span>
+                </div>
+
+                <div class="keycap-groups reveal">
+                    <div class="key-group">
+                        <div class="group-label"><span>A</span> PROFESIONAL</div>
+                        <div class="keycap-row">
+                            <button type="button" class="keycap" data-key="DATA ANALYSIS" data-desc="Pembersihan, eksplorasi, dan visualisasi data menjadi insight terukur.">
+                                <i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Data Analysis</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="WEB DEVELOPMENT" data-desc="Merancang &amp; membangun aplikasi web responsif dari frontend hingga backend.">
+                                <i class="fa-solid fa-code" aria-hidden="true"></i><span>Web Development</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="AI & ML" data-desc="Pemodelan klasifikasi &amp; NLP seperti analisis sentimen berbasis LSTM.">
+                                <i class="fa-solid fa-brain" aria-hidden="true"></i><span>AI &amp; ML</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="DATABASE" data-desc="Pengelolaan basis data relasional, query analitik SQL &amp; SQLite.">
+                                <i class="fa-solid fa-database" aria-hidden="true"></i><span>Database &amp; Tools</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="FRAMEWORKS" data-desc="Penggunaan Laravel, Flask, TensorFlow, Pandas &amp; Scikit-Learn.">
+                                <i class="fa-solid fa-cubes" aria-hidden="true"></i><span>Framework &amp; Lib</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="TEAMWORK" data-desc="Terbiasa berkolaborasi aktif maupun menyelesaikan tugas secara mandiri.">
+                                <i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Teamwork</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="MS OFFICE" data-desc="Pengolahan dokumen, spreadsheet, pelaporan &amp; presentasi kerja.">
+                                <i class="fa-solid fa-file-excel" aria-hidden="true"></i><span>MS Office</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="DATA ENTRY" data-desc="Input, verifikasi, dan perapihan data dalam volume besar secara teliti.">
+                                <i class="fa-solid fa-keyboard" aria-hidden="true"></i><span>Data Entry</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="key-group">
+                        <div class="group-label"><span>B</span> BAHASA PEMROGRAMAN</div>
+                        <div class="keycap-row">
+                            <button type="button" class="keycap is-accent" data-key="PYTHON" data-desc="Bahasa utama untuk data scraping, cleaning, ML/LSTM &amp; Flask API.">
+                                <i class="fa-brands fa-python" aria-hidden="true"></i><span>Python</span>
+                            </button>
+                            <button type="button" class="keycap is-accent" data-key="JAVASCRIPT" data-desc="Interaktivitas UI, DOM, animasi &amp; fitur aplikasi berbasis browser.">
+                                <i class="fa-brands fa-js" aria-hidden="true"></i><span>JavaScript</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="PHP" data-desc="Backend web dinamis bersama ekosistem Laravel &amp; Blade templating.">
+                                <i class="fa-brands fa-php" aria-hidden="true"></i><span>PHP</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="HTML / CSS" data-desc="Markup semantik, layout responsif &amp; antarmuka web modern.">
+                                <i class="fa-brands fa-html5" aria-hidden="true"></i><span>HTML / CSS</span>
+                            </button>
+                            <button type="button" class="keycap is-accent" data-key="SQL" data-desc="Tersertifikasi HackerRank SQL (Advanced) — query kompleks &amp; optimasi.">
+                                <i class="fa-solid fa-database" aria-hidden="true"></i><span>SQL</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="C / C++" data-desc="Fondasi algoritma, struktur data &amp; logika pemrograman terstruktur.">
+                                <i class="fa-solid fa-code-branch" aria-hidden="true"></i><span>C / C++</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="key-group">
+                        <div class="group-label"><span>C</span> FRAMEWORK &amp; TOOLS</div>
+                        <div class="keycap-row">
+                            <button type="button" class="keycap is-stamp" data-key="LARAVEL" data-desc="Framework PHP full-stack yang digunakan pada aplikasi Dzikir Tracker.">
+                                <i class="fa-brands fa-laravel" aria-hidden="true"></i><span>Laravel</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="GITHUB" data-desc="Kontrol versi Git, manajemen repositori proyek &amp; kolaborasi kode.">
+                                <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
+                            </button>
+                            <button type="button" class="keycap" data-key="VS CODE" data-desc="Editor pengembangan utama untuk web, Python &amp; debugging harian.">
+                                <i class="fa-solid fa-laptop-code" aria-hidden="true"></i><span>VS Code</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SHEET 04: ANALOG PROOF SHEET (JOURNEY & CERTIFICATES) -->
+            <section id="arsip" class="sheet">
+                <div class="sheet-top">
+                    <span class="mono">LEMBAR 04 / ARSIP &amp; SERTIFIKAT</span>
+                    <span class="mono">CONTACT SHEET — 35MM</span>
+                </div>
+
+                <div class="sheet-heading-row">
+                    <h2>Perjalanan &amp; Bukti</h2>
+                    <span class="mono muted">KLIK FOTO UNTUK PERBESAR</span>
+                </div>
+
+                <div class="proof-grid">
+                    <!-- Frame 01 -->
+                    <figure class="proof-card reveal">
+                        <div class="sprockets" aria-hidden="true">
+                            <i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <button type="button" class="proof-img-btn" data-lightbox-img="img/kuliah.jpg" data-lightbox-title="S1 Teknik Informatika — UMMI" data-lightbox-desc="Universitas Muhammadiyah Sukabumi, 2022–2026. IPK 3,44.">
+                            <img src="img/kuliah.jpg" alt="Wisuda S1 Teknik Informatika Universitas Muhammadiyah Sukabumi" loading="lazy">
+                            <span class="proof-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+                        </button>
+                        <figcaption class="proof-meta">
+                            <div class="pm-top"><span>FRAME 01</span><span>2022–2026</span></div>
+                            <h3>S1 Teknik Informatika</h3>
+                            <p>Universitas Muhammadiyah Sukabumi · IPK 3,44.</p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Frame 02 -->
+                    <figure class="proof-card reveal">
+                        <div class="sprockets" aria-hidden="true">
+                            <i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <button type="button" class="proof-img-btn is-doc" data-lightbox-img="img/sql.jpg" data-lightbox-title="Sertifikasi SQL (Advanced) — HackerRank" data-lightbox-desc="Diperoleh 23 Juni 2026 · ID: FBB0EA7A47A9.">
+                            <img src="img/sql.jpg" alt="Sertifikat SQL Advanced HackerRank" loading="lazy">
+                            <span class="proof-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+                        </button>
+                        <figcaption class="proof-meta">
+                            <div class="pm-top"><span>FRAME 02</span><span>JUN 2026</span></div>
+                            <h3>Sertifikasi SQL (Advanced)</h3>
+                            <p>HackerRank · ID: <code>FBB0EA7A47A9</code></p>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Frame 03 -->
+                    <figure class="proof-card reveal">
+                        <div class="sprockets" aria-hidden="true">
+                            <i></i><i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                        <button type="button" class="proof-img-btn is-doc" data-lightbox-img="img/mpk.jpg" data-lightbox-title="Bendahara MPK — SMAN 2 Kota Sukabumi" data-lightbox-desc="Periode 2020–2021. Mengelola dana dan menyusun laporan keuangan.">
+                            <img src="img/mpk.jpg" alt="Sertifikat Bendahara MPK SMA Negeri 2 Kota Sukabumi" loading="lazy">
+                            <span class="proof-zoom"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></span>
+                        </button>
+                        <figcaption class="proof-meta">
+                            <div class="pm-top"><span>FRAME 03</span><span>2020–2021</span></div>
+                            <h3>Bendahara MPK</h3>
+                            <p>SMA Negeri 2 Kota Sukabumi · Mengelola dana &amp; laporan keuangan.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <!-- SHEET 05: TEAR-OFF DISPATCH / CONTACT SLIP -->
+            <section id="kontak" class="sheet sheet-contact">
+                <div class="perforation" aria-hidden="true">
+                    <span>✂ POTONG DI SINI</span>
+                </div>
+
+                <div class="sheet-top">
+                    <span class="mono">LEMBAR 05 / KONTAK</span>
+                    <span class="mono">BALAS CEPAT</span>
+                </div>
+
+                <div class="dispatch-box reveal">
+                    <div class="dispatch-stamp-slot">
+                        <h2>Mari terhubung &amp; mulai berdiskusi.</h2>
+                        <div class="copied-stamp" id="copiedStamp" aria-hidden="true">TERSALIN ✓</div>
+                    </div>
+                    <p class="dispatch-sub">Terbuka untuk peluang kerja penuh waktu, magang, proyek freelance, maupun kolaborasi di bidang pengembangan web dan data.</p>
+
+                    <button type="button" class="key-btn key-primary key-lg" id="copyEmailBtn" data-email="prasetyomuhammad55@gmail.com">
+                        <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                        <span>SALIN: prasetyomuhammad55@gmail.com</span>
+                    </button>
+
+                    <div class="dispatch-grid">
+                        <a href="mailto:prasetyomuhammad55@gmail.com" class="disp-link">
+                            <span class="dl-k">01 // EMAIL</span>
+                            <span class="dl-v">prasetyomuhammad55@gmail.com</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://wa.me/6289617095839" target="_blank" rel="noopener noreferrer" class="disp-link">
+                            <span class="dl-k">02 // WHATSAPP</span>
+                            <span class="dl-v">+62 896-1709-5839</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://linkedin.com/in/muhammad-prasetyo-982b41364/" target="_blank" rel="noopener noreferrer" class="disp-link">
+                            <span class="dl-k">03 // LINKEDIN</span>
+                            <span class="dl-v">in/muhammad-prasetyo-982b41364</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://github.com/mhdprstyo" target="_blank" rel="noopener noreferrer" class="disp-link">
+                            <span class="dl-k">04 // GITHUB</span>
+                            <span class="dl-v">github.com/mhdprstyo</span>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <footer class="sheet-footer">
+                    <span>© 2027 MUHAMMAD PRASETYO</span>
+                    <span>SUKABUMI, JAWA BARAT</span>
+                    <a href="#beranda" class="foot-top">KE ATAS ↑</a>
+                </footer>
             </section>
         </main>
+    </div>
 
-        <a class="ke-atas" href="#beranda">Kembali ke atas ↑</a>
+    <!-- ================================================================
+         SLIDE-OVER PROJECT DOSSIER DRAWER
+         ================================================================ -->
+    <div class="drawer" id="dossierDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dossierTitle">
+        <div class="drawer-backdrop" data-close-drawer></div>
+        <div class="drawer-panel">
+            <div class="drawer-top">
+                <span class="mono" id="dossierFig">DOSSIER // FIG. A</span>
+                <button type="button" class="drawer-close" data-close-drawer aria-label="Tutup detail proyek">
+                    <span>TUTUP</span>
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="drawer-scroll">
+                <div class="drawer-img-wrap">
+                    <img id="dossierImg" src="" alt="">
+                </div>
+                <span class="mono badge-cat" id="dossierCat"></span>
+                <h2 id="dossierTitle"></h2>
+                <p class="drawer-desc" id="dossierDesc"></p>
 
-        <footer>
-            <span>© 2027 Muhammad Prasetyo</span>
-        </footer>
+                <div class="drawer-section-label">FITUR UTAMA</div>
+                <ul class="drawer-features" id="dossierFeatures"></ul>
 
-        <script src="script.js"></script>
-    </body>
+                <div class="drawer-section-label">TEKNOLOGI</div>
+                <div class="drawer-tags" id="dossierTags"></div>
+
+                <div class="drawer-actions">
+                    <a id="dossierLive" href="#" target="_blank" rel="noopener noreferrer" class="key-btn key-primary key-lg">
+                        <span>LIHAT WEBSITE</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    </a>
+                    <a id="dossierRepo" href="#" target="_blank" rel="noopener noreferrer" class="key-btn key-lg">
+                        <i class="fa-brands fa-github" aria-hidden="true"></i>
+                        <span>GITHUB REPO</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================
+         CERTIFICATE / PHOTO LIGHTBOX
+         ================================================================ -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+        <div class="lightbox-backdrop" data-close-lightbox></div>
+        <div class="lightbox-card">
+            <div class="lightbox-bar">
+                <span class="mono">INSPEKSI ARSIP</span>
+                <button type="button" class="drawer-close" data-close-lightbox aria-label="Tutup inspeksi gambar">
+                    <span>TUTUP</span>
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="lightbox-img">
+                <img id="lightboxImg" src="" alt="">
+            </div>
+            <div class="lightbox-meta">
+                <h3 id="lightboxTitle"></h3>
+                <p id="lightboxDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
 </html>
