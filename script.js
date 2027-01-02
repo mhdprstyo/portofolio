@@ -47,10 +47,13 @@
        2. PAPER STOCK SWITCHER (Paper | Blueprint | Poster | Ink)
        ---------------------------------------------------------------------- */
     const stockBtns = Array.from(document.querySelectorAll('[data-stock-btn]'));
+    let syncDraftColors = () => {};
+
     function setStock(name) {
         html.setAttribute('data-stock', name);
         stockBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.stockBtn === name));
         try { localStorage.setItem('mp-stock', name); } catch (e) {}
+        syncDraftColors();
     }
 
     stockBtns.forEach((btn) => {
@@ -60,6 +63,194 @@
         });
     });
     setStock(html.getAttribute('data-stock') || 'paper');
+
+    /* ----------------------------------------------------------------------
+       2B. SUBTLE INTERACTIVE DRAFTING BACKGROUND CANVAS
+       Living dot-matrix + soft harmonic ripple + tiny rotating + crosshairs
+       ---------------------------------------------------------------------- */
+    const draftCanvas = document.getElementById('draftCanvas');
+    const dCtx = draftCanvas?.getContext('2d');
+
+    if (draftCanvas && dCtx && !prefersReduced) {
+        let dw = 0, dh = 0, gap = 32;
+        let pmx = -9999, pmy = -9999;
+        let smx = -9999, smy = -9999;
+        let dotColor = 'rgba(18, 18, 17, 0.14)';
+        let accentColor = '#163ce8';
+        let stampColor = '#e54322';
+        let lineSoft = 'rgba(18, 18, 17, 0.12)';
+        let pulses = []; // Subtle click ripples
+
+        function readColors() {
+            const cs = getComputedStyle(html);
+            dotColor = cs.getPropertyValue('--dot-color').trim() || dotColor;
+            accentColor = cs.getPropertyValue('--accent').trim() || accentColor;
+            stampColor = cs.getPropertyValue('--stamp').trim() || stampColor;
+            lineSoft = cs.getPropertyValue('--line-soft').trim() || lineSoft;
+        }
+        syncDraftColors = readColors;
+        readColors();
+
+        function resizeDraft() {
+            const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+            dw = window.innerWidth;
+            dh = window.innerHeight;
+            gap = dw < 640 ? 36 : 32;
+            draftCanvas.width = Math.round(dw * dpr);
+            draftCanvas.height = Math.round(dh * dpr);
+            dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+        resizeDraft();
+        window.addEventListener('resize', resizeDraft);
+
+        window.addEventListener('pointermove', (e) => {
+            pmx = e.clientX;
+            pmy = e.clientY;
+            if (smx < -1000) { smx = pmx; smy = pmy; }
+        }, { passive: true });
+
+        document.addEventListener('pointerleave', () => {
+            pmx = -9999;
+            pmy = -9999;
+        });
+
+        // Subtle expanding drafting ripple when clicking empty canvas or keycaps
+        window.addEventListener('pointerdown', (e) => {
+            pulses.push({ x: e.clientX, y: e.clientY, r: 0, alpha: 0.42 });
+            if (pulses.length > 5) pulses.shift();
+        }, { passive: true });
+
+        let time = 0;
+        function drawDraft() {
+            time += 0.014;
+            smx += (pmx - smx) * 0.12;
+            smy += (pmy - smy) * 0.12;
+
+            dCtx.clearRect(0, 0, dw, dh);
+
+            // Subtle faint sweeping plotter guide lines (diagonal gentle drift)
+            const sweepY = ((time * 18) % (dh + 220)) - 110;
+            dCtx.save();
+            dCtx.strokeStyle = lineSoft;
+            dCtx.globalAlpha = 0.28;
+            dCtx.lineWidth = 1;
+            dCtx.setLineDash([4, 8]);
+            dCtx.beginPath();
+            dCtx.moveTo(0, sweepY);
+            dCtx.lineTo(dw, sweepY);
+            dCtx.stroke();
+            dCtx.setLineDash([]);
+            dCtx.restore();
+
+            // Expanding subtle click ripples
+            for (let i = pulses.length - 1; i >= 0; i--) {
+                const p = pulses[i];
+                p.r += 3.8;
+                p.alpha *= 0.962;
+                if (p.alpha < 0.015) {
+                    pulses.splice(i, 1);
+                    continue;
+                }
+                dCtx.save();
+                dCtx.strokeStyle = accentColor;
+                dCtx.globalAlpha = p.alpha;
+                dCtx.lineWidth = 1.25;
+                dCtx.beginPath();
+                dCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                dCtx.stroke();
+                dCtx.restore();
+            }
+
+            // Living architectural dot-matrix + subtle registration crosshairs
+            const cols = Math.ceil(dw / gap) + 1;
+            const rows = Math.ceil(dh / gap) + 1;
+            const mouseRadius = 155;
+            const scrollShift = (window.scrollY * 0.08) % gap;
+
+            // Batch normal dots for silky 60fps, render active dots & crosshairs separately
+            const accentDots = [];
+            const crosses = [];
+            dCtx.fillStyle = dotColor;
+            dCtx.globalAlpha = 0.9;
+            dCtx.beginPath();
+
+            for (let r = 0; r < rows; r++) {
+                const baseY = r * gap - scrollShift;
+                for (let c = 0; c < cols; c++) {
+                    const baseX = c * gap;
+
+                    // Gentle diagonal harmonic wave breathing across the paper
+                    const wave = Math.sin(c * 0.28 + r * 0.22 - time * 1.4);
+                    let radius = 1.15 + Math.max(0, wave) * 0.6;
+                    let drawX = baseX;
+                    let drawY = baseY;
+                    let useAccent = false;
+                    let boost = 0;
+
+                    // Magnetic swell + gentle repel near cursor
+                    if (smx > -500) {
+                        const dx = baseX - smx;
+                        const dy = baseY - smy;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < mouseRadius && dist > 0.1) {
+                            const f = 1 - dist / mouseRadius;
+                            const ease = f * f;
+                            drawX += (dx / dist) * ease * 5.5;
+                            drawY += (dy / dist) * ease * 5.5;
+                            radius += ease * 2.2;
+                            boost = ease;
+                            if (f > 0.3) useAccent = true;
+                        }
+                    }
+
+                    // Every 6th x 5th intersection gets a tiny rotating drafting '+' mark
+                    if (c % 6 === 3 && r % 5 === 2) {
+                        crosses.push({ x: drawX, y: drawY, c, r, wave, boost, useAccent });
+                    } else if (useAccent) {
+                        accentDots.push({ x: drawX, y: drawY, radius, boost });
+                    } else {
+                        dCtx.moveTo(drawX + radius, drawY);
+                        dCtx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+                    }
+                }
+            }
+            dCtx.fill();
+
+            // Draw magnetic accented dots near cursor
+            for (let i = 0; i < accentDots.length; i++) {
+                const d = accentDots[i];
+                dCtx.globalAlpha = 0.26 + d.boost * 0.56;
+                dCtx.fillStyle = accentColor;
+                dCtx.beginPath();
+                dCtx.arc(d.x, d.y, d.radius, 0, Math.PI * 2);
+                dCtx.fill();
+            }
+
+            // Draw tiny rotating registration '+' crosshairs
+            dCtx.lineWidth = 1.15;
+            for (let i = 0; i < crosses.length; i++) {
+                const k = crosses[i];
+                const s = 3.2 + Math.max(0, k.wave) * 0.9 + k.boost * 3.6;
+                const rot = Math.sin(time * 0.65 + k.c + k.r) * 0.16 + k.boost * 0.785;
+                dCtx.save();
+                dCtx.translate(k.x, k.y);
+                dCtx.rotate(rot);
+                dCtx.strokeStyle = k.useAccent ? accentColor : (k.wave > 0.85 ? stampColor : lineSoft);
+                dCtx.globalAlpha = k.useAccent ? 0.72 : 0.45;
+                dCtx.beginPath();
+                dCtx.moveTo(-s, 0);
+                dCtx.lineTo(s, 0);
+                dCtx.moveTo(0, -s);
+                dCtx.lineTo(0, s);
+                dCtx.stroke();
+                dCtx.restore();
+            }
+            dCtx.globalAlpha = 1;
+
+            requestAnimationFrame(drawDraft);
+        }
+        drawDraft();
+    }
 
     /* ----------------------------------------------------------------------
        3. TOP BAR COORDINATE TRACKER & LIVE WIB CLOCK
